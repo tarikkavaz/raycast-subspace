@@ -8,8 +8,8 @@ import { Host, HostsResponse, RemoteProtocol, Session, SessionsResponse } from "
 const execFileAsync = promisify(execFile);
 
 export const SUBSPACE_BUNDLE_ID = "com.tarikkavaz.subspace";
-// The subspace:// URL scheme and the AppleScript commands first ship in this version (Subspace PR #2, not yet released).
-export const MIN_SUBSPACE_VERSION = "0.2.0";
+// The subspace:// URL scheme and the AppleScript commands first ship in this version.
+export const MIN_SUBSPACE_VERSION = "0.1.2";
 // The JSON schema this extension understands.
 const SUPPORTED_SCHEMA = 1;
 

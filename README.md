@@ -11,7 +11,7 @@ Raycast commands for Subspace, a native macOS remote desktop client for VNC (App
 
 ## Requirements
 
-- Subspace 0.2.0 or later: `brew install --cask tarikkavaz/tap/subspace`
+- Subspace 0.1.2 or later: `brew install --cask tarikkavaz/tap/subspace`
 - The first time a command reads your hosts, macOS asks whether Raycast may control Subspace. Allow it. If you said no, turn Subspace on under Raycast in System Settings > Privacy & Security > Automation.
 
 ## Privacy
