@@ -109,10 +109,15 @@ function errorNumber(error: unknown): number | undefined {
   return match ? Number(match[1]) : undefined;
 }
 
-async function tellSubspace(command: string): Promise<string> {
+async function tellSubspace(command: string, activate = false): Promise<string> {
   await requireSubspace();
+  // A background app cannot bring itself to the front (cooperative activation since macOS 14),
+  // so the caller activates it in the same script.
+  const script = activate
+    ? `tell application id "${SUBSPACE_BUNDLE_ID}"\n${command}\nactivate\nend tell`
+    : `tell application id "${SUBSPACE_BUNDLE_ID}" to ${command}`;
   try {
-    return await runAppleScript(`tell application id "${SUBSPACE_BUNDLE_ID}" to ${command}`);
+    return await runAppleScript(script);
   } catch (error) {
     switch (errorNumber(error)) {
       case -1743:
@@ -166,7 +171,7 @@ export async function disconnectSession(sessionId: string): Promise<void> {
 }
 
 export async function focusSession(sessionId: string): Promise<void> {
-  await tellSubspace(`focus session ${appleScriptString(sessionId)}`);
+  await tellSubspace(`focus session ${appleScriptString(sessionId)}`, true);
 }
 
 // Percent-encode by hand: URLSearchParams turns spaces into "+".

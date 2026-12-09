@@ -77,6 +77,12 @@ function HostItem({ host }: { host: Host }) {
             shortcut={Keyboard.Shortcut.Common.Edit}
             onAction={() => run(`Opening ${name}`, () => editHost(host.id), `Editing ${name} in Subspace`)}
           />
+          <Action.CreateQuicklink
+            title="Create Quicklink"
+            icon={Icon.Link}
+            shortcut={{ modifiers: ["cmd", "shift"], key: "l" }}
+            quicklink={{ name: `Connect to ${name}`, link: `subspace://connect?id=${encodeURIComponent(host.id)}` }}
+          />
           <Action.CopyToClipboard
             title="Copy Address"
             content={host.port ? `${host.address}:${host.port}` : host.address}
