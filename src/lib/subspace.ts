@@ -8,7 +8,7 @@ import { Host, HostsResponse, RemoteProtocol, Session, SessionsResponse } from "
 const execFileAsync = promisify(execFile);
 
 export const SUBSPACE_BUNDLE_ID = "com.tarikkavaz.subspace";
-// The subspace:// URL scheme and the AppleScript commands first ship in this version (target, not yet released).
+// The subspace:// URL scheme and the AppleScript commands first ship in this version (Subspace PR #2, not yet released).
 export const MIN_SUBSPACE_VERSION = "0.2.0";
 // The JSON schema this extension understands.
 const SUPPORTED_SCHEMA = 1;
@@ -122,6 +122,8 @@ async function tellSubspace(command: string): Promise<string> {
         );
       case -1728:
         throw new SubspaceError("That session is no longer open");
+      case -50:
+        throw new SubspaceError("Subspace did not accept the session id");
       case -1708:
         throw new SubspaceError(
           "This Subspace version does not understand the command",
